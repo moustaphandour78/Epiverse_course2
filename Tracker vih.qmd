@@ -1,0 +1,71 @@
+---
+title: "Rapport tracker VIH"
+format: html
+editor: visual
+---
+
+## Get DHIS2 DATA
+
+```{r}
+# CONNECT TO A DHIS2 INSTANCE
+dhis2_login <- readepi::login(
+  type = "dhis2",
+  from = "https://minsante.sec.gouv.sn/vih",
+  user_name = "admin78",
+  password = "Bleundour@78"
+)
+
+# IMPORT DATA FROM DHIS2 FOR A SPECIFIED ORGANISATION UNIT AND PROGRAM IDs
+data <- readepi::read_dhis2(
+  login = dhis2_login,
+  org_unit = "RWQR4oKFJny",
+  program = "Y5Nj7otuQH2"
+)
+```
+
+```{r}
+# SCAN THROUGH THE DATA
+scan_res <- cleanepi::scan_data(data)
+```
+
+```{r}
+# Scanner les données
+scan_result <- cleanepi::scan_data(
+  data = data,
+  format = "proportion"
+)
+
+# voir résutltat
+scan_result
+```
+
+```{r}
+data <- cleanepi::clean_data(data)
+```
+
+```{r}
+
+print_report(data, print = TRUE)
+
+
+```
+
+```{r}
+
+data <- cleanepi::standardize_dates(
+  data,
+  target_columns = c("event_date")
+)
+
+data
+```
+
+```{r}
+sim_ebola_data <- cleanepi::convert_to_numeric(
+  data = sim_ebola_data,
+  target_columns = "age"
+)
+
+sim_ebola_data
+
+```
